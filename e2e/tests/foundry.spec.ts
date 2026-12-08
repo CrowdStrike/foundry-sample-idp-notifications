@@ -131,4 +131,18 @@ test.describe('IdP Notifications - E2E Tests', () => {
 
     console.log('All exposed actions verified successfully');
   });
+
+  test('should return identity system notifications when the action is tested', async ({ actionTestPage }) => {
+    test.setTimeout(300000);
+    await actionTestPage.openAction('Get latest identity system notifications');
+    await actionTestPage.selectOption('Notification categories', 'Domain Controller coverage notifications');
+    await actionTestPage.selectOption('duration', 'Last 7 days');
+    await actionTestPage.testActionAndVerifyOutput('events');
+  });
+
+  test('should return domain controller sensor details when the action is tested', async ({ actionTestPage }) => {
+    test.setTimeout(300000);
+    await actionTestPage.openAction('Get domain controller sensors details');
+    await actionTestPage.testActionAndVerifyOutput('domain_controllers');
+  });
 });
