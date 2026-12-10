@@ -5,6 +5,7 @@ End-to-end tests for the IdP Notifications Foundry app using Playwright.
 ## Tests Included
 
 - **Workflow Action Verification**: Verifies that the app's exposed actions are discoverable in Fusion SOAR workflow builder
+- **Action Tests**: Runs each action with the workflow builder's **Test action** button and checks that it completes and returns its output (`events` for notifications, `domain_controllers` for sensor details). Both actions call Falcon Identity Protection, so these tests fail if the app's API scopes are missing or the CID doesn't have Falcon Identity Protection.
 
 ## About This App
 
@@ -47,7 +48,11 @@ FALCON_AUTH_SECRET=your-mfa-secret
    - Opens the action picker
    - Searches for both exposed actions
    - Verifies both actions are discoverable in the workflow builder
-3. **Teardown**: Uninstalls the app
+3. **Action Tests**:
+   - Adds each action to a new on-demand workflow and clicks **Test action**
+   - Verifies the test completes and returns the action's output
+   - Deletes the draft workflow that testing the action saves
+4. **Teardown**: Uninstalls the app
 
 ## CI/CD
 

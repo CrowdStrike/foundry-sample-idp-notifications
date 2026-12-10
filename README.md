@@ -122,7 +122,7 @@ This Falcon Foundry application performs scheduled checks against domain control
 
 ## End-to-End Testing
 
-This app includes E2E tests that verify exposed function actions are available in Fusion SOAR workflows.
+This app includes E2E tests that verify exposed function actions are available in Fusion SOAR workflows and that each one runs successfully against Falcon Identity Protection.
 
 ### Running E2E Tests Locally
 
@@ -140,7 +140,8 @@ The tests will:
 2. Create a new workflow and verify both exposed actions are available:
    - "Get latest identity system notifications"
    - "Get domain controller sensors details"
-3. Uninstall the app
+3. Run each action with **Test action** in the workflow builder and verify it returns its output, then delete the draft workflow
+4. Uninstall the app
 
 See [e2e/README.md](e2e/README.md) for more details.
 
